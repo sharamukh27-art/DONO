@@ -7,7 +7,7 @@ import { live, resetLive } from "@/lib/live";
 import { sound } from "@/lib/sound";
 import { useScroll } from "./useScroll";
 
-const Scene = dynamic(() => import("./Scene"), { ssr: false });
+const Scene = dynamic(() => import("./World"), { ssr: false });
 
 export default function Landing() {
   const router = useRouter();
@@ -84,6 +84,7 @@ export default function Landing() {
             ) : <p className="line">Scroll to open the door</p>}
           </div>
         )}
+        {!mode && !preview && <header className="corner"><span /><nav><a className="quiet" style={{ display: "inline-flex", alignItems: "center" }} href="https://github.com/sharamukh27-art/DONO">View the code</a></nav></header>}
         {mode && (
           <form className="panel in" onSubmit={go}>
             <h2 className="display">Who&apos;s knocking?</h2>

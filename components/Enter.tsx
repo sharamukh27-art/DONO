@@ -5,7 +5,7 @@ import { hasServer, LiveBackend, LocalBackend, SoloBackend, type Backend } from 
 import { live, resetLive } from "@/lib/live";
 import Experience from "./Experience";
 
-const Scene = dynamic(() => import("./Scene"), { ssr: false });
+const Scene = dynamic(() => import("./World"), { ssr: false });
 type View = { k: "loading" } | { k: "name" } | { k: "message"; title: string; body: string } | { k: "in"; b: Backend };
 
 export default function Enter() {
